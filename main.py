@@ -7,7 +7,6 @@ print("File Operation Started")
 # Loading CSV File
 
 while True:
-
     fname = input("Enter the CSV file name for operations: ")
 
     if os.path.exists(fname):
@@ -30,7 +29,6 @@ while True:
 # Main Menu
 
 while True:
-
     print("\nEnter the operation to be performed:")
     print("1: Cleaning | 2: Searching | 3: Replace")
     print("4: Display | 5: Restore Backup | 6: Exit")
