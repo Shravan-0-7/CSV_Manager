@@ -5,7 +5,6 @@ import sys
 print("File Operation Started")
 
 # Loading CSV File
-
 while True:
     fname = input("Enter the CSV file name for operations: ")
 
