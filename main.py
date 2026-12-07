@@ -1,3 +1,4 @@
+
 import pandas as pd
 import os
 import sys
@@ -31,12 +32,12 @@ while True:
     print("\nEnter the operation to be performed:")
     print("1: Cleaning | 2: Searching | 3: Replace")
     print("4: Display | 5: Restore Backup | 6: Exit")
-    print("7: Count Records")
+    print("7: Count Records | 8: Add New Record")
 
     try:
         ch = int(input("Choice: "))
     except ValueError:
-        print("ERROR: Please enter a valid number (1-7).")
+        print("ERROR: Please enter a valid number (1-8).")
         continue
 
     if ch == 6:
@@ -48,6 +49,46 @@ while True:
         # Count Records
 
         print(f"\nTotal number of records: {len(df)}")
+
+    elif ch == 8:
+
+        # Add New Record
+
+        print("\nAvailable columns:", ", ".join(df.columns))
+
+        print("\nEnter the details of the new record:")
+
+        name = input("Enter Name: ").strip()
+
+        if not name:
+            print("ERROR: Name cannot be empty.")
+
+        elif name in df.index:
+            print(f"ERROR: Record with Name '{name}' already exists.")
+
+        else:
+            new_record = {}
+
+            for col in df.columns:
+                value = input(f"Enter value for '{col}': ").strip()
+
+                if value == "":
+                    print(f"ERROR: '{col}' cannot be empty.")
+                    new_record = None
+                    break
+
+                new_record[col] = value
+
+            if new_record is not None:
+                try:
+                    df.loc[name] = new_record
+
+                    print("\nSUCCESS: New record added successfully!")
+                    print("\nNew Record Details:")
+                    print(df.loc[name])
+
+                except Exception as e:
+                    print(f"ERROR: Unable to add record. Details: {e}")
 
     elif ch == 1:
 
@@ -219,7 +260,7 @@ while True:
 
 
     else:
-        print(f"ERROR: Choice '{ch}' is not valid (1-7).")
+        print(f"ERROR: Choice '{ch}' is not valid (1-8).")
 
 
     # Saving Changes
