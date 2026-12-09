@@ -169,9 +169,7 @@ while True:
 
             except KeyError:
                 print(f"ERROR: Record '{key}' not found.")
-
         elif s_choice == 2:
-
             term = input("Enter the term to search for: ")
 
             results = df[
