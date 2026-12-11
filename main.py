@@ -180,7 +180,6 @@ while True:
                     axis=1
                 )
             ]
-
             if not results.empty:
                 print("\nSearch Results:")
                 print(results)
