@@ -166,12 +166,10 @@ while True:
                 print(f"Search Result for '{key}':")
                 print(result)
                 print("-" * 30)
-
             except KeyError:
                 print(f"ERROR: Record '{key}' not found.")
         elif s_choice == 2:
             term = input("Enter the term to search for: ")
-
             results = df[
                 df.apply(
                     lambda row: row.astype(str).str.contains(
