@@ -27,35 +27,33 @@ while True:
 
 
 # Main Menu
-
 while True:
+
     print("\nEnter the operation to be performed:")
     print("1: Cleaning | 2: Searching | 3: Replace")
     print("4: Display | 5: Restore Backup | 6: Exit")
     print("7: Count Records | 8: Add New Record")
+    print("9: Delete Record")
 
     try:
         ch = int(input("Choice: "))
     except ValueError:
-        print("ERROR: Please enter a valid number (1-8).")
+        print("ERROR: Please enter a valid number (1-9).")
         continue
 
     if ch == 6:
-        print("\nExiting program. Goodbye! 👋")
+        print("\nExiting program. Goodbye!")
         break
 
     elif ch == 7:
 
         # Count Records
-
         print(f"\nTotal number of records: {len(df)}")
 
     elif ch == 8:
 
         # Add New Record
-
         print("\nAvailable columns:", ", ".join(df.columns))
-
         print("\nEnter the details of the new record:")
 
         name = input("Enter Name: ").strip()
@@ -90,10 +88,28 @@ while True:
                 except Exception as e:
                     print(f"ERROR: Unable to add record. Details: {e}")
 
+    elif ch == 9:
+
+        # Delete Record
+        name = input("\nEnter the Name of the record to delete: ").strip()
+
+        if not name:
+            print("ERROR: Name cannot be empty.")
+
+        elif name in df.index:
+            try:
+                df = df.drop(index=name)
+                print(f"\nSUCCESS: Record '{name}' deleted successfully!")
+
+            except Exception as e:
+                print(f"ERROR: Unable to delete record. Details: {e}")
+
+        else:
+            print(f"ERROR: Record '{name}' not found.")
+
     elif ch == 1:
 
         # Cleaning Operations
-
         print("\nAvailable columns:", ", ".join(df.columns))
 
         try:
@@ -140,11 +156,9 @@ while True:
         else:
             print("Invalid cleaning operation choice.")
 
-
     elif ch == 2:
 
         # Searching Operations
-
         print("\nSearch Options:")
         print("1: Search by index (Name)")
         print("2: Search across all columns")
@@ -159,17 +173,21 @@ while True:
 
             key = input("Enter the name of the record (index) to be searched: ")
 
-        
+            try:
                 result = df.loc[key]
 
                 print("-" * 30)
                 print(f"Search Result for '{key}':")
                 print(result)
                 print("-" * 30)
+
             except KeyError:
                 print(f"ERROR: Record '{key}' not found.")
+
         elif s_choice == 2:
+
             term = input("Enter the term to search for: ")
+
             results = df[
                 df.apply(
                     lambda row: row.astype(str).str.contains(
@@ -178,6 +196,7 @@ while True:
                     axis=1
                 )
             ]
+
             if not results.empty:
                 print("\nSearch Results:")
                 print(results)
@@ -187,11 +206,9 @@ while True:
         else:
             print("Invalid search choice.")
 
-
     elif ch == 3:
 
         # Replace Operation
-
         print("\nAvailable columns:", ", ".join(df.columns))
         colname = input("Enter the column name to operate on: ")
 
@@ -213,11 +230,9 @@ while True:
         except Exception as e:
             print(f"Unexpected error: {e}")
 
-
     elif ch == 4:
 
         # Display Operation
-
         try:
             cho = int(input(
                 "1: Display Entire data\n"
@@ -245,21 +260,16 @@ while True:
         else:
             print("Invalid display choice.")
 
-
     elif ch == 5:
 
         # Restore Backup
-
         df = df_backup.copy()
         print("\nBackup restored successfully!")
 
-
     else:
-        print(f"ERROR: Choice '{ch}' is not valid (1-8).")
-
+        print(f"ERROR: Choice '{ch}' is not valid (1-9).")
 
     # Saving Changes
-
     save = input("\nDo you want to save changes to file? (y/n): ").lower()
 
     if save == 'y':
