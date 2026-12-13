@@ -159,7 +159,7 @@ while True:
 
             key = input("Enter the name of the record (index) to be searched: ")
 
-            try:
+        
                 result = df.loc[key]
 
                 print("-" * 30)
