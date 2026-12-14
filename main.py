@@ -273,7 +273,6 @@ while True:
     save = input("\nDo you want to save changes to file? (y/n): ").lower()
 
     if save == 'y':
-
         try:
             df.to_csv(fname)
             print(f"SUCCESS: Changes saved to '{fname}'.")
